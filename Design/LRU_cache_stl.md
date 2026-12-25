@@ -1,3 +1,36 @@
+# Introduction to LRU Cache
+Least Recently Used (LRU) is a cache eviction policy that keeps track of how recently data is used. When the cache has no space for new data, it removes the item that has not been accessed for the longest time and stores the new item instead.
+
+Frequently accessed data is given higher priority in the cache because it has a strong chance of being needed again soon.
+Data that stays unused for a long time is assigned lower priority and is removed first when the cache becomes full.
+
+## Operations on LRU Cache
+These operations help manage data efficiently in the cache by storing, accessing, updating, and removing items based on their recent usage.
+
+LRU Cache(capacity c): Initializes the LRU cache with a fixed capacity c.
+get(key): Returns the value associated with the given key if it exists in the cache; otherwise, returns -1. The accessed item is marked as the most recently used.
+put(key, value): Inserts a new key-value pair or updates the value of an existing key. If the cache exceeds its capacity, the least recently used item is removed.
+
+## Complexity Analysis of the Efficient Solution
+The HashMap + Doubly Linked List implementation performs LRU cache operations in constant time.
+
+### Time Complexity
+- put() Operation: O(1): Insert or update a node and move it to the head.
+- get() Operation: O(1): Find the node using the HashMap and move it to the head.
+### Auxiliary Space
+- Space Complexity: O(c): Where c is the capacity of the cache.
+
+## Real-World Application
+LRU Cache is commonly used in systems where recently accessed data needs to be retrieved quickly.
+
+- Database systems: For faster query results
+- Operating systems: To reduce page faults
+- Text editors/IDEs: To store frequently used files or code snippets
+- Network routers/switches: To improve efficiency in data handling
+- Compiler optimizations: To improve performance
+- Text prediction/autocomplete: For faster suggestions
+
+## Implementation
 A typical LRU cache implementation goes as follows:
 
 ``` cpp
